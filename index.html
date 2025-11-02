@@ -1,0 +1,425 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Responsive Landing Page Template With Flexbox</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			scroll-behavior: smooth;
+			font-family: Verdana, Geneva, Tahoma, sans-serif;
+			font-size: 20px;
+		}
+
+		body {
+			color: #fff;
+			background-image: url(assets/hero.jpg);
+			
+		}
+
+		.navbar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 20px 80px;
+			background-color: rgba(10, 10, 10, 0.5);
+
+		}
+
+		.logo {
+			font-weight: bold;
+			
+		}
+
+		.nav-links {
+			display: flex;
+		}
+
+		.nav-links a {
+			text-decoration: none;
+			color: #e0e0e0;
+			padding: 10px;
+
+		}
+
+		.nav-links a:hover {
+			color: #ffffff;
+		}
+
+		.main {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			height: 80vh;
+			background-color: rgba(10, 10, 10, 0.5);
+		}
+
+		.main h1 {
+			font-size: 60px;
+			margin-bottom: 10px;
+			padding: 10px;
+		}
+
+		.main p {
+			padding: 10px;
+			margin-bottom: 10px;
+			font-size: 25px;
+
+		}
+
+		.btn {
+			padding: 15px 30px;
+			background-color: #3fa9f5;
+			color: #fff;
+			text-transform: uppercase;
+			border-radius: 5px;
+			text-decoration: none;
+			font-weight: bold;
+			border: none;
+		}
+
+
+
+		.btn:hover {
+			background-color: #3498db;
+		}
+
+		@media screen and (max-width: 700px) {
+			.navbar {
+				flex-direction: column;
+				text-align: center;
+			}
+
+			.nav-links {
+				flex-direction: column;
+
+			}
+
+			.hero h1 {
+				font-size: 2.2em;
+			}
+		}
+
+		.our-work {
+			background-color: #fff;
+			color: black;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			padding: 80px 20px;
+		}
+
+		.container {
+			max-width: 1000px;
+			margin: o auto;
+		}
+
+		.our-work h2 {
+			margin-bottom: 15px;
+			padding: 30px;
+			font-weight: 600;
+			font-size: 30px;
+		}
+
+		.our-work p {
+			font-size: 15px;
+			color: #666;
+			margin-bottom: 30px;
+		}
+
+		.divider {
+			width: 100px;
+			height: 3px;
+			background: #3fa9f5;
+			margin: 0 auto 50px;
+			border-radius: 2px;
+		}
+
+		.imgs {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 20px;
+
+		}
+
+		.imgs img {
+			border-radius: 5px;
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+		}
+
+		.imgs img:first-child,
+		.imgs img:last-child {
+			width: 40%;
+		}
+
+		.imgs img:nth-child(2),
+		.imgs img:nth-child(3) {
+			width: 55%;
+		}
+
+
+		.imgs img:hover {
+			transform: scale(1.05);
+			box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+		}
+
+		@media screen and (max-width: 700px) {
+			.work-gallery img {
+				width: 100%;
+			}
+		}
+
+		.features {
+			background-color: #f8f8f8;
+			color: #333;
+			padding: 80px 20px;
+			text-align: center;
+		}
+
+		.features-container {
+			max-width: 1000px;
+			margin: 0 auto;
+		}
+
+		.features h2 {
+			margin-bottom: 20px;
+			font-size: 30px;
+			font-weight: 600;
+		}
+
+		.features p {
+			margin-bottom: 20px;
+			font-size: 15px;
+			color: #666;
+		}
+
+		.boxs {
+			display: flex;
+			justify-content: space-between;
+			flex-wrap: wrap;
+		}
+
+
+		.items {
+			flex: 1;
+			min-width: 250px;
+			background: #f8f8f8;
+			padding: 10px 20px;
+		}
+
+		.items h3 {
+			font-size: 1.2em;
+			margin-bottom: 20px;
+			color: #2c3e50;
+			padding: 20px;
+		}
+
+		.items p {
+			font-size: 0.95em;
+			color: #555;
+			line-height: 1.6;
+		}
+
+		@media screen and (max-width: 700px) {
+			.boxs {
+				flex-direction: column;
+				align-items: center;
+			}
+		}
+
+		.join {
+			background-color: #f1f0f0;
+			color: #333;
+			padding: 80px 20px;
+			text-align: center;
+		}
+
+		.join-container {
+			max-width: 1000px;
+			margin: 0 auto;
+		}
+
+		.join h2 {
+			font-size: 1.5em;
+			font-weight: 600;
+			margin-bottom: 20px;
+		}
+
+		.join p {
+			font-size: 1em;
+			color: #555;
+			line-height: 1.6;
+			padding: 20px;
+
+		}
+
+
+		.input-form input {
+			padding: 10px;
+			width: 450px;
+
+		}
+
+		.input-form button {
+			padding: 10px 20px;
+			background-color: #3fa9f5;
+			color: #fff;
+			text-transform: uppercase;
+			border-radius: 5px;
+			text-decoration: none;
+			font-weight: bold;
+			border: none;
+			font-size: 20px;
+			margin-left: 20px;
+		}
+
+
+		.input-form button:hover {
+			background-color: #3498db;
+		}
+		@media screen and (max-width: 700px) {
+			.input-form input{
+				width: 300px;
+			}
+			 
+		}
+
+		footer{
+			background-color: rgb(73, 74, 74);
+			color: #979595;
+			padding: 80px 20px;
+			text-align: center;
+			
+		}
+		.footer-sec{
+			max-width: 1000px;
+			margin: 0 auto;
+		}
+		.footer-sec h3{
+			font-size: 15px;
+			text-transform: uppercase;
+			font-weight: 400;
+			line-height: 1.6;
+		}
+		.footer-sec span{
+			color: #c9c9c9;
+			font-size: 18px;
+		}
+	</style>
+</head>
+
+<body>
+	<header class="navbar">
+		<div class="logo">Website Logo</div>
+		<nav class="nav-links">
+
+			<a href="#">Home</a>
+			<a href="#">Products</a>
+			<a href="#">About</a>
+			<a href="#">Contacts</a>
+		</nav>
+
+	</header>
+
+	<section class="main">
+		<h1>Responsive Flexbox Template</h1>
+		<p>A freebie by Tutorialzine</p>
+
+		<button class="btn">DOWNLOAD IT HERE</button>
+
+	</section>
+
+	<!-- some of our work section -->
+	<section class="our-work">
+		<div class="container">
+			<h2>Some Of Our Work</h2>
+			<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita, ut voluptate. Porro voluptates
+				assumenda
+				ducimus quos quaerat, reiciendis deleniti repellat omnis adipisci animi impedit hic nam officia mollitia
+				optio architecto.</p>
+
+			<div class="divider"></div>
+			<div class="imgs">
+				<img class="sm" src="assets/coast.jpg" alt="">
+				<img src="assets/island.jpg" alt="">
+				<img src="assets/balloon.jpg" alt="">
+				<img class="sm" src="assets/mountain.jpg" alt="">
+			</div>
+
+		</div>
+
+	</section>
+
+	<!-- features section -->
+	<section class="features">
+		<div class="features-container">
+			<h2>Features and Services</h2>
+			<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Asperiores ducimus quas magnam quam ipsam cum et
+				minus eius quibusdam nemo!</p>
+
+			<div class="divider"></div>
+
+
+
+			<div class="boxs">
+				<div class="items">
+					<h3>Photography</h3>
+					<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta iste ratione quam dolores itaque
+						sequi distinctio impedit assumenda, deleniti vero libero, debitis nulla, magnam deserunt!</p>
+				</div>
+				<div class="items">
+					<h3>Web Development</h3>
+					<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta iste ratione quam dolores itaque
+						sequi distinctio impedit assumenda, deleniti vero libero, debitis nulla, magnam deserunt!</p>
+				</div>
+				<div class="items">
+					<h3>Content Editing</h3>
+					<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta iste ratione quam dolores itaque
+						sequi distinctio impedit assumenda, deleniti vero libero, debitis nulla, magnam deserunt! </p>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+	<!-- join section -->
+	<section class="join">
+		<div class="join-container">
+			<h2>Join Our Newsletter</h2>
+			<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus natus reiciendis placeat non. Enim
+				eligendi aspernatur labore, at magni molestiae, ea suscipit unde debitis laborum ipsa perspiciatis eaque
+				officia commodi.</p>
+		</div>
+
+		<div class="divider"></div>
+
+		<div class="input-form">
+			<input type="email" placeholder="Email">
+			<button>subscribe now</button>
+		</div>
+
+	</section>
+
+	<footer>
+		<div class="footer-sec">
+			<h3>made by <span>Tutorialzine</span>.images courtesy to <span>unsplash.</span></h3>
+			<h3>no attribution required.you can remove this footer </h3>
+		</div>
+
+	</footer>
+
+
+
+</body>
+
+</html>
